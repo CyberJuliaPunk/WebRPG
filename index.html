@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Emoji RPG Survivor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="ui">
+    <div id="stats">袟邪谐褉褍蟹泻邪...</div>
+    <div id="xp-bar"><div id="xp-fill"></div></div>
+</div>
+
+<div id="setup-screen" class="overlay">
+    <h2>小芯蟹写邪泄 谐械褉芯褟</h2>
+    <input type="text" id="player-name" placeholder="袠屑褟 谐械褉芯褟..." maxlength="12">
+    
+    <div class="scroll-container">
+        <div class="emoji-grid" id="head-select">
+            <span class="head-opt active">馃懆</span>
+            <span class="head-opt">馃懇</span>
+            <span class="head-opt">馃</span>
+            <span class="head-opt">馃懕鈥嶁檧锔�</span>
+            <span class="head-opt">馃懗鈥嶁檪锔�</span>
+            <span class="head-opt">馃懆馃従</span>
+            <span class="head-opt">馃</span>
+            <span class="head-opt">馃懅</span>
+            <span class="head-opt">馃シ</span>
+            <span class="head-opt">馃懜</span>
+        </div>
+    </div>
+    <button id="start-btn">袙 袘袨袡!</button>
+</div>
+
+<div id="death-screen" class="overlay" style="display: none;">
+    <h1 style="color: #ff4444;">孝蝎 袩袨袚袠袘</h1>
+    <p id="death-stats"></p>
+    <button id="respawn-btn">袙袨小袣袪袝小袧校孝鞋</button>
+</div>
+
+<div id="btn-atk" class="ctrl">鈿旓笍</div>
+<div id="btn-def" class="ctrl">馃洝锔�</div>
+
+<canvas id="gameCanvas"></canvas>
+
+<script>
+// 袙褘斜芯褉 谐芯谢芯胁褘
+document.querySelectorAll('.head-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+        document.querySelectorAll('.head-opt').forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+    });
+});
+</script>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
