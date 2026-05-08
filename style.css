@@ -1,0 +1,145 @@
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    outline: none;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #1b3d1b; /* Цвет травы, чтобы не было вспышек при загрузке */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    touch-action: none;
+}
+
+canvas {
+    display: block;
+}
+
+#ui {
+    position: absolute; 
+    top: 20px; 
+    left: 20px;
+    color: white; 
+    pointer-events: none; 
+    z-index: 10;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+#xp-bar {
+    width: 180px; 
+    height: 10px; 
+    border: 2px solid #333;
+    background: #000; 
+    margin-top: 8px; 
+    border-radius: 5px; 
+    overflow: hidden;
+}
+
+#xp-fill { 
+    width: 0%; 
+    height: 100%; 
+    background: #00ffcc; 
+    transition: width 0.3s ease-out; 
+}
+
+.overlay {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.85); 
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+    color: white; 
+    z-index: 100;
+}
+
+.scroll-container {
+    width: 80%; 
+    height: 120px; 
+    overflow-x: auto;
+    margin-bottom: 25px; 
+    background: rgba(255,255,255,0.05); 
+    border-radius: 15px;
+}
+
+.emoji-grid { 
+    display: flex; 
+    padding: 15px; 
+    gap: 15px; 
+    min-width: max-content; 
+}
+
+.head-opt { 
+    font-size: 50px; 
+    padding: 10px; 
+    border: 3px solid transparent; 
+    border-radius: 15px; 
+    cursor: pointer;
+}
+
+.head-opt.active { 
+    border-color: #00ffcc; 
+    background: rgba(0,255,204,0.1); 
+}
+
+#player-name {
+    padding: 12px; 
+    font-size: 20px; 
+    border-radius: 8px; 
+    border: none;
+    margin-bottom: 20px; 
+    background: #333; 
+    color: #fff; 
+    text-align: center;
+}
+
+button {
+    background: #00ffcc; 
+    color: #000; 
+    border: none; 
+    padding: 15px 45px;
+    font-weight: bold; 
+    border-radius: 30px; 
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(0,255,204,0.3);
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.ctrl {
+    position: absolute; 
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1); 
+    border: 2px solid rgba(255,255,255,0.2);
+    z-index: 50; 
+    pointer-events: all;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    font-size: 40px;
+}
+
+#btn-atk { 
+    right: 40px; 
+    bottom: 170px; 
+    width: 90px; 
+    height: 90px; 
+}
+
+#btn-def { 
+    right: 40px; 
+    bottom: 50px; 
+    width: 90px; 
+    height: 90px; 
+}
